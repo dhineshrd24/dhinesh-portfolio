@@ -1,38 +1,263 @@
-.App {
-  text-align: center;
+/* --- Global Styles & Variables --- */
+:root {
+  --bg-color: #0a192f;
+  --primary-color: #112240;
+  --text-color-light: #ccd6f6;
+  --text-color-dark: #8892b0;
+  --accent-color: #64ffda;
+  --font-family: 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color-dark);
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 25px;
 }
 
-.App-header {
-  background-color: #282c34;
+h1, h2, h3 {
+  color: var(--text-color-light);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+}
+/* Section heading line */
+h2::after {
+  content: '';
+  display: block;
+  position: relative;
+  top: 0;
+  width: 300px;
+  height: 1px;
+  margin-left: 20px;
+  background-color: #233554;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+a:hover {
+  filter: brightness(1.2);
+}
+
+.section {
+  padding: 80px 0;
+}
+
+/* --- Hero Section --- */
+.hero {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+}
+.hero h1 {
+  font-size: clamp(40px, 8vw, 80px);
+  margin: 0;
+}
+.hero h2 {
+  font-size: clamp(40px, 8vw, 70px);
+  color: var(--text-color-dark);
+}
+.hero h2::after {
+  display: none; /* No line for hero subtitle */
+}
+.hero p {
+  max-width: 540px;
+  font-size: 1.1rem;
+}
+.hero-contact {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+.hero-contact a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color-dark);
+}
+.hero-contact a:hover {
+  color: var(--accent-color);
+}
+.hero-contact img {
+  filter: invert(60%);
+}
+.hero-contact a:hover img {
+  filter: invert(80%) sepia(100%) saturate(500%) hue-rotate(90deg);
 }
 
-.App-link {
-  color: #61dafb;
+.button {
+  color: var(--accent-color);
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  padding: 1.25rem 1.75rem;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 50px;
+  display: inline-block;
+}
+.button:hover {
+  background-color: rgba(100, 255, 218, 0.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- Education Section --- */
+.education-item {
+  background-color: var(--primary-color);
+  padding: 20px;
+  border-radius: 5px;
+  border-left: 3px solid var(--accent-color);
+}
+.education-item h3 {
+  margin-bottom: 5px;
+}
+.education-item p {
+  margin: 0;
+}
+
+/* --- Skills Section --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.skills-category h3 {
+  color: var(--accent-color);
+  border-bottom: 2px solid #233554;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+.skills-list {
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.skills-list li {
+  background-color: #233554;
+  color: var(--text-color-light);
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+}
+
+/* --- Project Section --- */
+.project-card {
+  background-color: var(--primary-color);
+  padding: 2rem;
+  border-radius: 5px;
+  transition: transform 0.2s;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+}
+.project-card p {
+  margin-bottom: 20px;
+}
+.project-technologies {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+}
+
+/* --- Experience Section --- */
+.experience-list {
+  list-style: none;
+  padding: 0;
+}
+.experience-list li {
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 30px;
+}
+.experience-list li::before {
+  content: '🏆';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-color);
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+}
+
+/* --- Add these styles to the bottom of your App.css file --- */
+
+/* Hero Button Styles */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 50px;
+}
+/* Adjust original button margin */
+.button {
+  margin-top: 0;
+}
+
+/* Contact Form Styles */
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;
+  text-align: left;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  margin-bottom: 5px;
+  color: var(--text-color-light);
+}
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  padding: 12px;
+  background-color: #233554;
+  border: 1px solid #303C55;
+  border-radius: 4px;
+  color: var(--text-color-light);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+.contact-form .button {
+  align-self: center;
+  width: auto;
 }
